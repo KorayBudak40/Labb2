@@ -1,0 +1,45 @@
+@model IEnumerable<Webbshop.Models.Produkt>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+    
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Namn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Beskrivning)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Pris)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Lagerantal)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Namn)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Beskrivning)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Pris)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Lagerantal)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
