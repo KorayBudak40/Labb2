@@ -19,6 +19,22 @@ namespace Webbshop.Controllers
 
             return View(produkts);
         }
-       
+
+        public IActionResult ViewBagDemo()
+        {
+            ViewBag.Name = "Korays Elektronik";
+            ViewBag.AntalProdukter = produkts.Count;
+            return View();
+
+        }
+
+        public IActionResult ViewDataDemo()
+        {
+            ViewData["Name"] = "Korays Elektronik";
+            ViewData["AntalProdukter"] = produkts.Count;
+            return View();
+        }
+
+
     }
 }
