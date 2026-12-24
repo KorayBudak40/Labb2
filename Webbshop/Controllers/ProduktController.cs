@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Webbshop.Models;
+using static System.Collections.Specialized.BitVector32;
 
 namespace Webbshop.Controllers
 {
@@ -15,18 +16,22 @@ namespace Webbshop.Controllers
         };
 
         public IActionResult Index()
-        {  
+        {
+            ViewBag.KundNamn = HttpContext.Session.GetString("kundNamn");
 
             return View(produkts);
+
         }
 
         public IActionResult ViewBagDemo()
         {
             ViewBag.Name = "Korays Elektronik";
             ViewBag.AntalProdukter = produkts.Count;
+            ViewBag.KundNamn = HttpContext.Session.GetString("kundNamn");
             return View();
 
         }
+
 
         public IActionResult ViewDataDemo()
         {
@@ -34,7 +39,37 @@ namespace Webbshop.Controllers
             ViewData["AntalProdukter"] = produkts.Count;
             return View();
         }
+        public IActionResult Bestall()
+        {
+            var model = new BestallningViewModel
+                {
+                    Produkter = produkts.ToList()
+                };
 
+            return View(model);
+        }
+        [HttpPost]
+        public IActionResult Bestall(BestallningViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                model.Produkter = produkts.ToList();
+                return View(model);
+            }
 
+            var produkt = produkts.FirstOrDefault(p => p.Id == model.ValdProduktId);
+
+            if (produkt != null)
+            {
+                model.Totalpris = produkt.Pris * model.Antal;
+                model.ProduktNamn = produkt.Namn;
+            }
+
+            model.Produkter = produkts.ToList();
+
+            HttpContext.Session.SetString("kundNamn", model.Kund.Namn);
+
+            return View("Bekraftelse", model);
+        }
     }
 }

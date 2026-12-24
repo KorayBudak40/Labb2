@@ -1,0 +1,16 @@
+﻿@model Webbshop.Models.BestallningViewModel
+
+@{
+    ViewData["Title"] = "Bekräftelse";
+}
+
+<h1>Tack för din beställning, @Model.Kund.Namn</h1>
+
+<p>E-post: @Model.Kund.Epost</p>
+<p>Adress: @Model.Kund.Adress</p>
+<p>Antal: @Model.Antal</p>
+<p>Presentinslagning: @(Model.Presentinslagning ? "Ja" : "Nej")</p>
+<p><strong>Totalpris: @Model.Totalpris kr</strong></p>
+<p>Du köpte @Model.Antal st @Model.ProduktNamn</p>
+
+<a asp-action="Index">Tillbaka till produkterna</a>

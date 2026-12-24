@@ -1,0 +1,56 @@
+﻿@model Webbshop.Models.BestallningViewModel
+
+@{
+    ViewData["Title"] = "Webbshop";
+}
+
+<h1>Beställ</h1>
+
+<form asp-action="Bestall" method="post">
+
+    <h4>Kunduppgifter</h4>
+
+    <div class="mb-3">
+        <label asp-for="Kund.Namn"></label>
+        <input asp-for="Kund.Namn" class="form-control" />
+        <span asp-validation-for="Kund.Namn" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Kund.Epost"></label>
+        <input asp-for="Kund.Epost" class="form-control" />
+        <span asp-validation-for="Kund.Epost" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Kund.Adress"></label>
+        <input asp-for="Kund.Adress" class="form-control" />
+        <span asp-validation-for="Kund.Adress" class="text-danger"></span>
+    </div>
+
+    <h4>Beställning</h4>
+
+    <div class="mb-3">
+        <label asp-for="ValdProduktId">Produkt</label>
+        <select asp-for="ValdProduktId" asp-items="@(new SelectList(Model.Produkter, "Id", "Namn"))" class="form-control">
+            <option value="">-- Välj produkt --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Antal"></label>
+        <input asp-for="Antal" type="number" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <input asp-for="Presentinslagning" type="checkbox" />
+        <label asp-for="Presentinslagning"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Beställ</button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
